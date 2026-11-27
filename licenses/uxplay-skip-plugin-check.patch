@@ -1,0 +1,13 @@
+diff --git a/renderers/audio_renderer.c b/renderers/audio_renderer.c
+index c95b651..308dee6 100644
+--- a/renderers/audio_renderer.c
++++ b/renderers/audio_renderer.c
+@@ -123,6 +123,8 @@ static gboolean check_plugin_feature (const gchar *needed_feature)
+ 
+ bool gstreamer_init(){
+     gst_init(NULL,NULL);    
++    /* Phone Mirror: -vrtp forwarding needs only app/coreelements/rtp/udp, not the decoders checked here */
++    if (g_getenv("UXPLAY_SKIP_PLUGIN_CHECK")) return true;
+     return (bool) check_plugins ();
+ }
+ 
